@@ -6,19 +6,62 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct ContentView: View {
+    @Environment(\.managedObjectContext) private var viewContext
+    
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \PomodoroConfiguration.createdAt, ascending: false)]
+    )
+    private var savedConfigurations: FetchedResults<PomodoroConfiguration>
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack {
+                Text("Pomodoros")
+                    .font(.largeTitle)
+                    .padding()
+                
+                List {
+                    ForEach(savedConfigurations) { config in
+                        VStack(alignment: .leading) {
+                            Text(config.name ?? "Untitled")
+                                .font(.headline)
+                            Text("\(config.studyMinutes) min study / \(config.breakMinutes) min break")
+                                .font(.caption)
+                        }
+                    }
+                    .onDelete(perform: deleteConfigurations)
+                }
+                
+                NavigationLink(destination: TimerView()) {
+                    Text("Start")
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue)
+                        .foregroundColor(.white)
+                        .cornerRadius(10)
+                }
+                .padding(.horizontal)
+                
+                NavigationLink(destination: CreatePomodoroView()) {
+                    Text("Create")
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(10)
+                }
+                .padding(.horizontal)
+                .padding(.bottom)
+            }
         }
-        .padding()
     }
-}
-
-#Preview {
-    ContentView()
+    
+    private func deleteConfigurations(offsets: IndexSet) {
+        for index in offsets {
+            viewContext.delete(savedConfigurations[index])
+        }
+        try? viewContext.save()
+    }
 }
