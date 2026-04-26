@@ -13,27 +13,54 @@ import Combine
 enum TimerMode {
     case study
     case breakTime
-    
-    var duration: TimeInterval {
-        switch self {
-        case .study: return 1500 // 25 minutes
-        case .breakTime: return 300 // 5 minutes
-        }
-    }
 }
 
 class TimerManager: ObservableObject {
-    @Published var timeRemaining: TimeInterval = 1500
+    @Published var timeRemaining: TimeInterval
     @Published var isActive = false
     @Published var currentMode: TimerMode = .study {
         didSet {
-            // Automatically reset the timer when modes are switched
-            reset()
+            guard oldValue != currentMode else { return }
+            switchMode(from: oldValue)
         }
     }
-    
+
+    let studyDuration: TimeInterval
+    let breakDuration: TimeInterval
+
+    private var studyTimeRemaining: TimeInterval
+    private var breakTimeRemaining: TimeInterval
+
+    var currentDuration: TimeInterval {
+        switch currentMode {
+        case .study: return studyDuration
+        case .breakTime: return breakDuration
+        }
+    }
+
     private var timer: Timer?
     private var backgroundDate: Date?
+
+    init(studyMinutes: Int = 25, breakMinutes: Int = 5) {
+        let study = TimeInterval(studyMinutes * 60)
+        let breakTime = TimeInterval(breakMinutes * 60)
+        self.studyDuration = study
+        self.breakDuration = breakTime
+        self.studyTimeRemaining = study
+        self.breakTimeRemaining = breakTime
+        self.timeRemaining = study
+    }
+
+    convenience init(configuration: PomodoroConfiguration?) {
+        if let configuration {
+            self.init(
+                studyMinutes: Int(configuration.studyMinutes),
+                breakMinutes: Int(configuration.breakMinutes)
+            )
+        } else {
+            self.init()
+        }
+    }
 
     func start() {
         isActive = true
@@ -50,10 +77,26 @@ class TimerManager: ObservableObject {
         isActive = false
         timer?.invalidate()
     }
-    
+
     func reset() {
         pause()
-        timeRemaining = currentMode.duration
+        timeRemaining = currentDuration
+        switch currentMode {
+        case .study: studyTimeRemaining = studyDuration
+        case .breakTime: breakTimeRemaining = breakDuration
+        }
+    }
+
+    private func switchMode(from previous: TimerMode) {
+        pause()
+        switch previous {
+        case .study: studyTimeRemaining = timeRemaining
+        case .breakTime: breakTimeRemaining = timeRemaining
+        }
+        switch currentMode {
+        case .study: timeRemaining = studyTimeRemaining
+        case .breakTime: timeRemaining = breakTimeRemaining
+        }
     }
     
     private func handleTimerCompletion() {

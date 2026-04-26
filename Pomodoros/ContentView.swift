@@ -15,6 +15,9 @@ struct ContentView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \PomodoroConfiguration.createdAt, ascending: false)]
     )
     private var savedConfigurations: FetchedResults<PomodoroConfiguration>
+
+    @State private var configToEdit: PomodoroConfiguration?
+    @State private var selectedConfig: PomodoroConfiguration?
     
     var body: some View {
         NavigationStack {
@@ -44,20 +47,53 @@ struct ContentView: View {
                                 Text("\(config.studyMinutes) min study / \(config.breakMinutes) min break")
                                     .font(.caption)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                selectedConfig = (selectedConfig == config) ? nil : config
+                            }
+                            .listRowBackground(selectedConfig == config ? Color.blue.opacity(0.2) : Color.clear)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) {
+                                    delete(config)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                                Button {
+                                    configToEdit = config
+                                } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+                                .tint(.blue)
+                            }
                         }
-                        .onDelete(perform: deleteConfigurations)
+                    }
+                    .sheet(item: $configToEdit) { config in
+                        NavigationStack {
+                            CreatePomodoroView(configuration: config)
+                        }
                     }
                 }
                 
-                NavigationLink(destination: TimerView()) {
+                if let selectedConfig {
+                    NavigationLink(destination: TimerView(configuration: selectedConfig)) {
+                        Text("Start")
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.blue)
+                            .foregroundColor(.white)
+                            .cornerRadius(10)
+                    }
+                    .padding(.horizontal)
+                } else {
                     Text("Start")
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.blue)
+                        .background(Color.gray)
                         .foregroundColor(.white)
                         .cornerRadius(10)
+                        .padding(.horizontal)
                 }
-                .padding(.horizontal)
                 
                 NavigationLink(destination: CreatePomodoroView()) {
                     Text("Create")
@@ -72,10 +108,8 @@ struct ContentView: View {
         }
     }
     
-    private func deleteConfigurations(offsets: IndexSet) {
-        for index in offsets {
-            viewContext.delete(savedConfigurations[index])
-        }
+    private func delete(_ config: PomodoroConfiguration) {
+        viewContext.delete(config)
         try? viewContext.save()
     }
 }
