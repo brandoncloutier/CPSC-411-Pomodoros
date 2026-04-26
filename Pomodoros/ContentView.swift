@@ -23,16 +23,30 @@ struct ContentView: View {
                     .font(.largeTitle)
                     .padding()
                 
-                List {
-                    ForEach(savedConfigurations) { config in
-                        VStack(alignment: .leading) {
-                            Text(config.name ?? "Untitled")
-                                .font(.headline)
-                            Text("\(config.studyMinutes) min study / \(config.breakMinutes) min break")
-                                .font(.caption)
-                        }
+                if savedConfigurations.isEmpty {
+                    VStack(spacing: 8) {
+                        Text("No configurations yet")
+                            .font(.headline)
+                            .foregroundColor(.secondary)
+                        Text("Tap Create to add your first Pomodoro configuration.")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
                     }
-                    .onDelete(perform: deleteConfigurations)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding()
+                } else {
+                    List {
+                        ForEach(savedConfigurations) { config in
+                            VStack(alignment: .leading) {
+                                Text(config.name ?? "Untitled")
+                                    .font(.headline)
+                                Text("\(config.studyMinutes) min study / \(config.breakMinutes) min break")
+                                    .font(.caption)
+                            }
+                        }
+                        .onDelete(perform: deleteConfigurations)
+                    }
                 }
                 
                 NavigationLink(destination: TimerView()) {
