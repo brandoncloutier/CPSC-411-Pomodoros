@@ -18,6 +18,7 @@ struct ContentView: View {
     )
     private var savedConfigurations: FetchedResults<PomodoroConfiguration>
 
+    // State variables
     @State private var configToEdit: PomodoroConfiguration?
     @State private var selectedConfig: PomodoroConfiguration?
     
@@ -110,6 +111,7 @@ struct ContentView: View {
         }
     }
     
+    // Deleting a specific config from the Pomodoro Configuration
     private func delete(_ config: PomodoroConfiguration) {
         viewContext.delete(config)
         try? viewContext.save()

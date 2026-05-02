@@ -8,16 +8,22 @@
 import SwiftUI
 
 struct TimerView: View {
+    // Defining a state object that view subscribes to and automatically rerenders on data change
     @StateObject private var timerManager: TimerManager
     @Environment(\.scenePhase) var scenePhase
 
+    private let configurationName: String?
+
+    // Taking in the Pomodoro Configuration and creates the Time Manager
     init(configuration: PomodoroConfiguration? = nil) {
         _timerManager = StateObject(wrappedValue: TimerManager(configuration: configuration))
+        configurationName = configuration?.name
     }
 
+    // Defining the view body
     var body: some View {
         VStack(spacing: 40) {
-            Text("Study Session")
+            Text(configurationName ?? "Study Session")
                 .font(.headline)
                 .foregroundColor(.secondary)
             

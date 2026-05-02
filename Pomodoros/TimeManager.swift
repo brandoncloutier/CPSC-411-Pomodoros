@@ -16,6 +16,7 @@ enum TimerMode {
 }
 
 class TimerManager: ObservableObject {
+    // Variables that view elements can subscribe to
     @Published var timeRemaining: TimeInterval
     @Published var isActive = false
     @Published var currentMode: TimerMode = .study {

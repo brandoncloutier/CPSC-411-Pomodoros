@@ -9,6 +9,8 @@ import CoreData
 import SwiftUI
 import UserNotifications
 
+// View database
+// /Users/dino/Library/Developer/CoreSimulator/Devices/5786BE1B-C9D8-4C86-8B2C-BEE290CFB27B/data/Containers/Data/Application/FDDFB1B9-9148-454D-AC3F-47E1C78C113E/Library/Application Support
 @main
 struct StudyTimerApp: App {
     // Initialized CoreData singleton
