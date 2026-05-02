@@ -8,8 +8,12 @@
 import SwiftUI
 
 struct TimerView: View {
-    @StateObject private var timerManager = TimerManager()
+    @StateObject private var timerManager: TimerManager
     @Environment(\.scenePhase) var scenePhase
+
+    init(configuration: PomodoroConfiguration? = nil) {
+        _timerManager = StateObject(wrappedValue: TimerManager(configuration: configuration))
+    }
 
     var body: some View {
         VStack(spacing: 40) {
@@ -30,7 +34,7 @@ struct TimerView: View {
                     .stroke(Color.gray.opacity(0.2), lineWidth: 20)
                 
                 Circle()
-                    .trim(from: 0, to: CGFloat(timerManager.timeRemaining / timerManager.currentMode.duration))
+                    .trim(from: 0, to: CGFloat(timerManager.timeRemaining / timerManager.currentDuration))
                     .stroke(Color.blue, style: StrokeStyle(lineWidth: 20, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.easeInOut, value: timerManager.timeRemaining)
