@@ -9,8 +9,10 @@ import SwiftUI
 import CoreData
 
 struct ContentView: View {
+    // Pulls the Core Data stack viewContext from the environmen
     @Environment(\.managedObjectContext) private var viewContext
     
+    // Executes a fetch request to fetch all managed Objects from the Core Data Stack
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \PomodoroConfiguration.createdAt, ascending: false)]
     )
