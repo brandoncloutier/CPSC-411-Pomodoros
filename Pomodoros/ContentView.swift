@@ -92,11 +92,6 @@ struct ContentView: View {
                                         }
                                     }
                                     Spacer()
-                                    if selectedConfig == config {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .font(.system(size: 22, weight: .bold))
-                                            .foregroundColor(.white)
-                                    }
                                 }
                                 .padding(.vertical, 14)
                                 .padding(.horizontal, 16)
@@ -140,6 +135,9 @@ struct ContentView: View {
                         }
                     }
 
+                    // =========================================================================
+                    // Vertical Stack showing start and create button
+                    // =========================================================================
                     VStack(spacing: 12) {
                         if let selectedConfig {
                             NavigationLink(destination: TimerView(configuration: selectedConfig)) {

@@ -36,19 +36,99 @@ struct CreatePomodoroView: View {
     // Defining the View
     var body: some View {
         // Form, all the fields automatically update when the variables update
-        Form {
-            TextField("Name", text: $name)
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.16, green: 0.32, blue: 0.75),
+                    Color(red: 0.30, green: 0.55, blue: 0.92)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
 
-            Stepper("Study: \(studyMinutes) min", value: $studyMinutes, in: 1...120)
-            Stepper("Break: \(breakMinutes) min", value: $breakMinutes, in: 1...60)
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Image(systemName: isEditing ? "pencil.circle.fill" : "plus.circle.fill")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundColor(.white)
+                    Text(isEditing ? "Edit Pomodoro" : "Create Pomodoro")
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundColor(.white)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+                .padding(.bottom, 4)
 
-            // When the button is clicked it executes the saveConfiguration function
-            Button(isEditing ? "Save" : "Add") {
-                saveConfiguration()
+                Form {
+                    Section {
+                        HStack(spacing: 12) {
+                            Image(systemName: "tag.fill")
+                                .foregroundColor(.white.opacity(0.9))
+                            TextField("Name", text: $name)
+                                .foregroundColor(.white)
+                                .tint(.white)
+                        }
+                        .listRowBackground(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.white.opacity(0.18))
+                                .padding(.vertical, 4)
+                        )
+                        .listRowSeparator(.hidden)
+
+                        HStack(spacing: 12) {
+                            Image(systemName: "timer")
+                                .foregroundColor(.white.opacity(0.9))
+                            Stepper("Study: \(studyMinutes) min", value: $studyMinutes, in: 1...120)
+                                .foregroundColor(.white)
+                        }
+                        .listRowBackground(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.white.opacity(0.18))
+                                .padding(.vertical, 4)
+                        )
+                        .listRowSeparator(.hidden)
+
+                        HStack(spacing: 12) {
+                            Image(systemName: "pause.circle.fill")
+                                .foregroundColor(.white.opacity(0.9))
+                            Stepper("Break: \(breakMinutes) min", value: $breakMinutes, in: 1...60)
+                                .foregroundColor(.white)
+                        }
+                        .listRowBackground(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.white.opacity(0.18))
+                                .padding(.vertical, 4)
+                        )
+                        .listRowSeparator(.hidden)
+                    }
+
+                    Section {
+                        // When the button is clicked it executes the saveConfiguration function
+                        Button(isEditing ? "Save" : "Add") {
+                            saveConfiguration()
+                        }
+                        .disabled(name.isEmpty)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .font(.headline)
+                        .foregroundColor(name.isEmpty ? .white.opacity(0.6) : Color(red: 0.16, green: 0.32, blue: 0.75))
+                        .listRowBackground(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(name.isEmpty ? Color.white.opacity(0.35) : Color.white)
+                        )
+                        .listRowSeparator(.hidden)
+                    }
+                }
+                .scrollContentBackground(.hidden)
+                .background(Color.clear)
+                .contentMargins(.top, 0, for: .scrollContent)
             }
-            .disabled(name.isEmpty)
         }
-        .navigationTitle(isEditing ? "Edit Pomodoro" : "Create Pomodoro")
+        .toolbarBackground(Color(red: 0.16, green: 0.32, blue: 0.75), for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     private func saveConfiguration() {
