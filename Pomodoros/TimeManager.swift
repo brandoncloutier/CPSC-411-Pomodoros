@@ -42,6 +42,7 @@ class TimerManager: ObservableObject {
     private var timer: Timer?
     private var backgroundDate: Date?
 
+    // Initializer function for observable objects
     init(studyMinutes: Int = 25, breakMinutes: Int = 5) {
         let study = TimeInterval(studyMinutes * 60)
         let breakTime = TimeInterval(breakMinutes * 60)
@@ -63,6 +64,7 @@ class TimerManager: ObservableObject {
         }
     }
 
+    // Start function to start the timer logic
     func start() {
         isActive = true
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
@@ -74,11 +76,13 @@ class TimerManager: ObservableObject {
         }
     }
 
+    // Pause the timer
     func pause() {
         isActive = false
         timer?.invalidate()
     }
 
+    // Reset the timer
     func reset() {
         pause()
         timeRemaining = currentDuration
@@ -88,6 +92,7 @@ class TimerManager: ObservableObject {
         }
     }
 
+    // Swith the timer mode from study to break
     private func switchMode(from previous: TimerMode) {
         pause()
         switch previous {

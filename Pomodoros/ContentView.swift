@@ -25,6 +25,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             ZStack {
+                // Background color
                 LinearGradient(
                     colors: [
                         Color(red: 0.16, green: 0.32, blue: 0.75),
@@ -35,6 +36,7 @@ struct ContentView: View {
                 )
                 .ignoresSafeArea()
 
+                // Rendering the body components
                 VStack(spacing: 0) {
                     HStack(spacing: 12) {
                         Image(systemName: "timer")
@@ -49,6 +51,7 @@ struct ContentView: View {
                     .padding(.top, 16)
                     .padding(.bottom, 20)
 
+                    // If there are no configurations in the database -> render the place holder text
                     if savedConfigurations.isEmpty {
                         VStack(spacing: 16) {
                             Image(systemName: "tray")
@@ -65,6 +68,7 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding()
                     } else {
+                        // Iterating through list of configurations and rendering a component for each
                         List {
                             ForEach(savedConfigurations) { config in
                                 HStack(spacing: 14) {
@@ -110,6 +114,8 @@ struct ContentView: View {
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
                                 .listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20))
+
+                                // Option buttons
                                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                     Button(role: .destructive) {
                                         delete(config)
@@ -139,6 +145,7 @@ struct ContentView: View {
                     // Vertical Stack showing start and create button
                     // =========================================================================
                     VStack(spacing: 12) {
+                        // Render start button based on selected configuration
                         if let selectedConfig {
                             NavigationLink(destination: TimerView(configuration: selectedConfig)) {
                                 HStack(spacing: 8) {
@@ -170,6 +177,7 @@ struct ContentView: View {
                             .foregroundColor(.white.opacity(0.7))
                         }
 
+                        // Create button
                         NavigationLink(destination: CreatePomodoroView()) {
                             HStack(spacing: 8) {
                                 Image(systemName: "plus.circle.fill")

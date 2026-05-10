@@ -35,6 +35,7 @@ struct TimerView: View {
             .padding()
             .disabled(timerManager.isActive)
 
+            // Circular Timer Display
             ZStack {
                 Circle()
                     .stroke(Color.gray.opacity(0.2), lineWidth: 20)
@@ -50,6 +51,7 @@ struct TimerView: View {
             }
             .padding(40)
 
+            // Timer Controls
             HStack(spacing: 30) {
                 Button(action: {
                     timerManager.isActive ? timerManager.pause() : timerManager.start()
@@ -82,6 +84,7 @@ struct TimerView: View {
         }
     }
 
+    // Format function to take in secons and render minutes + seconds
     func formatTime(_ seconds: TimeInterval) -> String {
         let mins = Int(seconds) / 60
         let secs = Int(seconds) % 60

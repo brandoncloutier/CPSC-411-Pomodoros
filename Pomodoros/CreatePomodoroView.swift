@@ -61,6 +61,7 @@ struct CreatePomodoroView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 4)
 
+                // Form to render inputs for name, timer length and break length
                 Form {
                     Section {
                         HStack(spacing: 12) {
